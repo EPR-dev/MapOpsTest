@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Sales Mapping Playbook — MapOps</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles/frozen.css" rel="stylesheet"/><!-- DO NOT EDIT -->
+<link href="styles/custom.css" rel="stylesheet"/><!-- SAFE TO EDIT -->
+<style>:root{--bg:#0b0f13;--card:#111820;--ink:#eef6ff;--muted:#b8c7da;--brand:#5eead4;--brand2:#2ae5c2;--line:rgba(255,255,255,.10);--radius:16px}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:
+ radial-gradient(1400px 900px at 80% -200px, rgba(42,229,194,.12), transparent 60%),
+ radial-gradient(800px 600px at 10% 100%, rgba(94,234,212,.09), transparent 70%),
+ linear-gradient(180deg,#0a0d11 0%,#0b0f13 100%); color:var(--ink); line-height:1.65}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.container{width:min(1180px,92vw);margin-inline:auto}
+header{position:sticky;top:0;background:rgba(10,13,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#8bf4e4}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:#34d6bf;box-shadow:0 0 0 8px rgba(52,214,191,.18)}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#063b33;padding:10px 16px;border-radius:12px;font-weight:800;border:1px solid rgba(0,0,0,.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--brand2)}
+.section{padding:64px 0}
+.grid{display:grid;gap:24px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 28px rgba(0,0,0,.30)}
+.hero{padding:90px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.06;margin:0 0 14px;background:linear-gradient(90deg,#30ffd1,#5eead4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tag{font-size:clamp(18px,2.2vw,22px);color:#dfe9f9;opacity:.95;margin:0 0 16px}
+.hero-visual{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#0c1218;box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.hero-visual img{display:block;width:100%;height:auto}
+.iconpill{display:flex;gap:14px;align-items:center}
+.iconpill .i{flex:0 0 56px;height:56px;border-radius:16px;background:#0e171f;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.card h3{margin:0 0 8px}.card p{margin:0}
+.demo-thumb{width:100%;height:180px;border-radius:12px;background:#0e171f;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#a9bdd5;overflow:hidden}
+.demo-thumb-img{display:block;width:100%;height:180px;object-fit:cover;border-radius:12px}
+.dialog{border:none;border-radius:14px;background:#101722;color:#e9f6ff;padding:0;max-width:560px;width:min(560px,92vw)}
+.pricing .plans{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plan{position:relative;background:radial-gradient(100% 140% at 0% 0%, rgba(255,255,255,.03), transparent 60%),linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.005)),var(--card);border:1px solid rgba(94,234,212,.20);border-radius:20px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.plan--featured{border-color:rgba(94,234,212,.55);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(94,234,212,.32) inset,0 0 42px rgba(94,234,212,.22)}
+.plan__name{margin:0 0 8px;color:#dff9f4;font-weight:800;letter-spacing:.2px}
+.plan__amount{font-size:42px;line-height:1;font-weight:900;color:#fff;text-shadow:0 8px 24px rgba(0,0,0,.45)}
+.plan__cycle{font-weight:800;color:#cdece7;opacity:.95;margin-left:8px}
+.plan__features{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:12px}
+.plan__features li{display:flex;align-items:center;gap:10px;color:#d2deea}
+.plan__features li::before{content:"";flex:0 0 22px;height:22px;border-radius:8px;background:linear-gradient(180deg, rgba(94,234,212,.95), rgba(94,234,212,.55));box-shadow:0 10px 18px rgba(94,234,212,.35) inset, 0 0 18px rgba(94,234,212,.25)}
+.plan__cta{display:block;text-align:center;font-weight:800;background:linear-gradient(90deg,#53e7d6,#5AB3FF);color:#0b0f13;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35),0 8px 20px rgba(90,179,255,.25)}
+footer{border-top:1px solid var(--line);background:rgba(10,13,17,.9)}
+footer .wrap{width:min(1180px,92vw);margin-inline:auto;padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.form{display:grid;gap:12px}
+label{display:block;font-weight:600;color:#e7f4ff}
+.input{width:100%;background:#0f151c;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.input:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(94,234,212,.15)}
+.visually-hidden{position:absolute;left:-9999px}
+</style><style>:root{/* overrides here if needed */}</style>
+<style id="pricing-premium-styles">
+  .pricing-premium .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .pricing-premium .p-card{
+    position:relative;border-radius:18px;padding:24px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.02);
+    overflow:hidden;
+  }
+  .pricing-premium .p-card:before{
+    content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;pointer-events:none;opacity:.6;
+    background:conic-gradient(from 120deg, rgba(94,234,212,.24), rgba(0,0,0,0), rgba(94,234,212,.18), rgba(0,0,0,0));
+    -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .pricing-premium .p-card h3{margin:0 0 6px 0;color:#cfe8f5}
+  .pricing-premium .tag{
+    display:inline-flex;align-items:center;gap:6px;font-size:.78rem;letter-spacing:.02em;
+    border:1px solid rgba(255,255,255,.16);padding:6px 8px;border-radius:999px;color:#9fb0c6;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  }
+  .pricing-premium .price{font-size:2rem;font-weight:800;margin:8px 0 4px 0}
+  .pricing-premium .per{color:#9fb0c6;font-weight:600;font-size:.95rem}
+  .pricing-premium .p-list{list-style:none;padding:0;margin:12px 0;text-align:left}
+  .pricing-premium .p-list li{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:#d8e9f2}
+  .pricing-premium .dot{width:12px;height:12px;border-radius:4px;margin-top:4px;background:#5eead4;box-shadow:0 0 10px rgba(94,234,212,.6)}
+  .pricing-premium .btn.cta{
+    display:inline-block;padding:12px 16px;font-weight:800;border-radius:12px;
+    background:linear-gradient(180deg,#7ac9ff,#57b6ff);color:#06243a;border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .pricing-premium .emph{
+    background:linear-gradient(180deg, rgba(94,234,212,.08), rgba(255,255,255,.02));
+    border-color:rgba(94,234,212,.35);
+    box-shadow:0 10px 30px rgba(0,0,0,.4), 0 0 40px rgba(94,234,212,.14) inset;
+  }
+  .pricing-premium .badge-most{color:#9fb0c6;margin-top:6px;font-size:.9rem}
+  @media (max-width:768px){.pricing-premium .price{font-size:1.8rem}.pricing-premium .p-card{padding:20px}}
+</style>
+
+<meta name="description" content="Post-map, here’s how RevOps turns spatial clarity into sales momentum.">
+</head>
+<body>
+<header><div class="container"><nav aria-label="Primary"><div class="logo"><span aria-hidden="true" class="dot"></span>MapOps</div><div class="nav-links"><a class="muted" href="#live-map">Live Map</a><a class="muted" href="#demo-maps">Demo Maps</a><a class="muted" href="why.html">Why MapOps</a><a class="muted" href="#pricing">Pricing</a><a class="btn" href="#contact">Start Map Demo</a></div></nav></div></header>
+<main>
+
+<section class="section hero">
+  <div class="container">
+    <span class="kicker">Sales mapping playbook</span>
+    <h1 class="title">You’ve got your map — here’s how to win with it.</h1>
+    <p class="subtitle">Post-map, the job is motion. These are the field-tested steps RevOps leaders use to turn spatial insight into revenue — flexible enough for any GTM, concrete enough to run this month.</p>
+    <div class="cta-row">
+      <a class="btn" href="index.html#contact">Plan an expedition</a>
+      <a class="btn" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#fff" href="how.html">See how we work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid cards">
+    <article class="card"><h3>1) Scout the path</h3><p>Scan for natural clusters: fast-close pockets, thin coverage, underserved segments. Start where ROI is obvious.</p><p class="tip">20% of regions usually drive 70–80% of lift — focus there first.</p></article>
+    <article class="card"><h3>2) Mark the checkpoints</h3><p>Convert insight to 30-day objectives — who owns it, where it happens, when it moves.</p><p class="tip">End every review with 3 explicit outcomes.</p></article>
+    <article class="card"><h3>3) Pack light, move fast</h3><p>Your live map is the source of truth. Adjust weekly; avoid heavyweight rebuilds.</p><p class="tip">Align RevOps + Sales around what the map shows.</p></article>
+    <article class="card"><h3>4) Follow the signals</h3><p>Use conversion, velocity, and rep activity as a compass. Double down on lift, pivot off lag.</p><p class="tip">Act inside the same quarter to capture momentum.</p></article>
+    <article class="card"><h3>5) Summit & reflect</h3><p>Lock lessons into your GTM. Growth compounds when it’s documented and reused.</p><p class="tip">Capture three wins and one miss per cycle.</p></article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Avoid these traps</h2>
+    <ul style="line-height:1.8;color:#d7e6f5">
+      <li><strong>Overcomplication:</strong> Model the few variables that matter most.</li>
+      <li><strong>Static thinking:</strong> Treat the map as living — refresh monthly.</li>
+      <li><strong>Analysis paralysis:</strong> Insight without motion is waste. Move, then refine.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:flex-end"><button class="btn" id="bd-close">Close</button></footer>
+</body>
+</html>
